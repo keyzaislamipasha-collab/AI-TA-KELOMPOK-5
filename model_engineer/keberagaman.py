@@ -54,7 +54,7 @@ class RekomenderBeragam:
                 break
             if i not in hasil:
                 hasil.append(i)
-        return sorted(hasil, key=urut.index)
+        return hasil
 
     def rekomendasi(self, histori, k=5):
         histori = [b for b in histori if b in self.idx]
