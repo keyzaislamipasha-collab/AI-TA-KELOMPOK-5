@@ -1,0 +1,121 @@
+id_buku,topik,judul,deskripsi
+B001,kecerdasan buatan,Kecerdasan Buatan Terapan Jilid 1,buku kecerdasan buatan membahas klasifikasi jaringan prediksi untuk mahasiswa
+B002,kecerdasan buatan,Kecerdasan Buatan Pengantar Jilid 2,buku kecerdasan buatan membahas machine syaraf learning untuk mahasiswa
+B003,kecerdasan buatan,Kecerdasan Buatan Lanjut Jilid 3,buku kecerdasan buatan membahas learning machine jaringan untuk mahasiswa
+B004,kecerdasan buatan,Kecerdasan Buatan Terapan Jilid 4,buku kecerdasan buatan membahas learning syaraf machine untuk mahasiswa
+B005,kecerdasan buatan,Kecerdasan Buatan Lanjut Jilid 5,buku kecerdasan buatan membahas learning machine prediksi untuk mahasiswa
+B006,kecerdasan buatan,Kecerdasan Buatan Dasar Jilid 6,buku kecerdasan buatan membahas jaringan learning syaraf untuk mahasiswa
+B007,kecerdasan buatan,Kecerdasan Buatan Dasar Jilid 7,buku kecerdasan buatan membahas machine learning syaraf untuk mahasiswa
+B008,kecerdasan buatan,Kecerdasan Buatan Dasar Jilid 8,buku kecerdasan buatan membahas learning machine klasifikasi untuk mahasiswa
+B009,kecerdasan buatan,Kecerdasan Buatan Praktis Jilid 9,buku kecerdasan buatan membahas learning prediksi klasifikasi untuk mahasiswa
+B010,kecerdasan buatan,Kecerdasan Buatan Dasar Jilid 10,buku kecerdasan buatan membahas jaringan learning klasifikasi untuk mahasiswa
+B011,kecerdasan buatan,Kecerdasan Buatan Praktis Jilid 11,buku kecerdasan buatan membahas prediksi learning syaraf untuk mahasiswa
+B012,kecerdasan buatan,Kecerdasan Buatan Dasar Jilid 12,buku kecerdasan buatan membahas machine jaringan syaraf untuk mahasiswa
+B013,kecerdasan buatan,Kecerdasan Buatan Praktis Jilid 13,buku kecerdasan buatan membahas learning jaringan machine untuk mahasiswa
+B014,kecerdasan buatan,Kecerdasan Buatan Terapan Jilid 14,buku kecerdasan buatan membahas jaringan klasifikasi machine untuk mahasiswa
+B015,kecerdasan buatan,Kecerdasan Buatan Praktis Jilid 15,buku kecerdasan buatan membahas prediksi jaringan machine untuk mahasiswa
+B016,basis data,Basis Data Praktis Jilid 1,buku basis data membahas query transaksi normalisasi untuk mahasiswa
+B017,basis data,Basis Data Dasar Jilid 2,buku basis data membahas relasional normalisasi indeks untuk mahasiswa
+B018,basis data,Basis Data Praktis Jilid 3,buku basis data membahas sql query transaksi untuk mahasiswa
+B019,basis data,Basis Data Praktis Jilid 4,buku basis data membahas normalisasi sql transaksi untuk mahasiswa
+B020,basis data,Basis Data Lanjut Jilid 5,buku basis data membahas normalisasi indeks sql untuk mahasiswa
+B021,basis data,Basis Data Pengantar Jilid 6,buku basis data membahas sql relasional indeks untuk mahasiswa
+B022,basis data,Basis Data Terapan Jilid 7,buku basis data membahas relasional normalisasi query untuk mahasiswa
+B023,basis data,Basis Data Lanjut Jilid 8,buku basis data membahas query indeks transaksi untuk mahasiswa
+B024,basis data,Basis Data Praktis Jilid 9,buku basis data membahas sql indeks query untuk mahasiswa
+B025,basis data,Basis Data Dasar Jilid 10,buku basis data membahas sql normalisasi transaksi untuk mahasiswa
+B026,basis data,Basis Data Dasar Jilid 11,buku basis data membahas query indeks transaksi untuk mahasiswa
+B027,basis data,Basis Data Praktis Jilid 12,buku basis data membahas query transaksi sql untuk mahasiswa
+B028,basis data,Basis Data Dasar Jilid 13,buku basis data membahas transaksi query indeks untuk mahasiswa
+B029,basis data,Basis Data Lanjut Jilid 14,buku basis data membahas sql relasional query untuk mahasiswa
+B030,basis data,Basis Data Terapan Jilid 15,buku basis data membahas relasional sql indeks untuk mahasiswa
+B031,jaringan komputer,Jaringan Komputer Dasar Jilid 1,buku jaringan komputer membahas switching routing protokol untuk mahasiswa
+B032,jaringan komputer,Jaringan Komputer Praktis Jilid 2,buku jaringan komputer membahas keamanan switching ip untuk mahasiswa
+B033,jaringan komputer,Jaringan Komputer Dasar Jilid 3,buku jaringan komputer membahas routing keamanan jaringan untuk mahasiswa
+B034,jaringan komputer,Jaringan Komputer Lanjut Jilid 4,buku jaringan komputer membahas protokol keamanan jaringan untuk mahasiswa
+B035,jaringan komputer,Jaringan Komputer Terapan Jilid 5,buku jaringan komputer membahas ip tcp keamanan untuk mahasiswa
+B036,jaringan komputer,Jaringan Komputer Pengantar Jilid 6,buku jaringan komputer membahas tcp keamanan routing untuk mahasiswa
+B037,jaringan komputer,Jaringan Komputer Dasar Jilid 7,buku jaringan komputer membahas tcp routing ip untuk mahasiswa
+B038,jaringan komputer,Jaringan Komputer Dasar Jilid 8,buku jaringan komputer membahas protokol routing ip untuk mahasiswa
+B039,jaringan komputer,Jaringan Komputer Terapan Jilid 9,buku jaringan komputer membahas routing switching tcp untuk mahasiswa
+B040,jaringan komputer,Jaringan Komputer Lanjut Jilid 10,buku jaringan komputer membahas routing jaringan ip untuk mahasiswa
+B041,jaringan komputer,Jaringan Komputer Lanjut Jilid 11,buku jaringan komputer membahas ip jaringan routing untuk mahasiswa
+B042,jaringan komputer,Jaringan Komputer Terapan Jilid 12,buku jaringan komputer membahas tcp protokol routing untuk mahasiswa
+B043,jaringan komputer,Jaringan Komputer Praktis Jilid 13,buku jaringan komputer membahas tcp keamanan routing untuk mahasiswa
+B044,jaringan komputer,Jaringan Komputer Praktis Jilid 14,buku jaringan komputer membahas tcp protokol routing untuk mahasiswa
+B045,jaringan komputer,Jaringan Komputer Praktis Jilid 15,buku jaringan komputer membahas switching jaringan keamanan untuk mahasiswa
+B046,pemrograman web,Pemrograman Web Praktis Jilid 1,buku pemrograman web membahas html javascript api untuk mahasiswa
+B047,pemrograman web,Pemrograman Web Lanjut Jilid 2,buku pemrograman web membahas javascript backend api untuk mahasiswa
+B048,pemrograman web,Pemrograman Web Dasar Jilid 3,buku pemrograman web membahas javascript api backend untuk mahasiswa
+B049,pemrograman web,Pemrograman Web Terapan Jilid 4,buku pemrograman web membahas backend html framework untuk mahasiswa
+B050,pemrograman web,Pemrograman Web Lanjut Jilid 5,buku pemrograman web membahas javascript api backend untuk mahasiswa
+B051,pemrograman web,Pemrograman Web Praktis Jilid 6,buku pemrograman web membahas javascript backend api untuk mahasiswa
+B052,pemrograman web,Pemrograman Web Praktis Jilid 7,buku pemrograman web membahas javascript api framework untuk mahasiswa
+B053,pemrograman web,Pemrograman Web Praktis Jilid 8,buku pemrograman web membahas css framework javascript untuk mahasiswa
+B054,pemrograman web,Pemrograman Web Dasar Jilid 9,buku pemrograman web membahas backend css api untuk mahasiswa
+B055,pemrograman web,Pemrograman Web Pengantar Jilid 10,buku pemrograman web membahas javascript framework api untuk mahasiswa
+B056,pemrograman web,Pemrograman Web Terapan Jilid 11,buku pemrograman web membahas api framework css untuk mahasiswa
+B057,pemrograman web,Pemrograman Web Praktis Jilid 12,buku pemrograman web membahas backend api framework untuk mahasiswa
+B058,pemrograman web,Pemrograman Web Pengantar Jilid 13,buku pemrograman web membahas backend api javascript untuk mahasiswa
+B059,pemrograman web,Pemrograman Web Terapan Jilid 14,buku pemrograman web membahas css api framework untuk mahasiswa
+B060,pemrograman web,Pemrograman Web Dasar Jilid 15,buku pemrograman web membahas api css backend untuk mahasiswa
+B061,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Dasar Jilid 1,buku rekayasa perangkat lunak membahas proyek kebutuhan pengujian untuk mahasiswa
+B062,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Pengantar Jilid 2,buku rekayasa perangkat lunak membahas desain kebutuhan proyek untuk mahasiswa
+B063,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Dasar Jilid 3,buku rekayasa perangkat lunak membahas uml desain pengujian untuk mahasiswa
+B064,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Lanjut Jilid 4,buku rekayasa perangkat lunak membahas agile kebutuhan pengujian untuk mahasiswa
+B065,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Terapan Jilid 5,buku rekayasa perangkat lunak membahas uml pengujian kebutuhan untuk mahasiswa
+B066,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Pengantar Jilid 6,buku rekayasa perangkat lunak membahas desain proyek uml untuk mahasiswa
+B067,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Lanjut Jilid 7,buku rekayasa perangkat lunak membahas uml pengujian proyek untuk mahasiswa
+B068,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Pengantar Jilid 8,buku rekayasa perangkat lunak membahas kebutuhan agile uml untuk mahasiswa
+B069,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Pengantar Jilid 9,buku rekayasa perangkat lunak membahas agile proyek uml untuk mahasiswa
+B070,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Terapan Jilid 10,buku rekayasa perangkat lunak membahas uml agile proyek untuk mahasiswa
+B071,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Lanjut Jilid 11,buku rekayasa perangkat lunak membahas uml proyek desain untuk mahasiswa
+B072,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Lanjut Jilid 12,buku rekayasa perangkat lunak membahas pengujian agile uml untuk mahasiswa
+B073,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Terapan Jilid 13,buku rekayasa perangkat lunak membahas desain proyek pengujian untuk mahasiswa
+B074,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Terapan Jilid 14,buku rekayasa perangkat lunak membahas pengujian desain agile untuk mahasiswa
+B075,rekayasa perangkat lunak,Rekayasa Perangkat Lunak Lanjut Jilid 15,buku rekayasa perangkat lunak membahas kebutuhan uml proyek untuk mahasiswa
+B076,keamanan siber,Keamanan Siber Praktis Jilid 1,buku keamanan siber membahas kriptografi malware serangan untuk mahasiswa
+B077,keamanan siber,Keamanan Siber Lanjut Jilid 2,buku keamanan siber membahas keamanan audit enkripsi untuk mahasiswa
+B078,keamanan siber,Keamanan Siber Praktis Jilid 3,buku keamanan siber membahas enkripsi serangan keamanan untuk mahasiswa
+B079,keamanan siber,Keamanan Siber Dasar Jilid 4,buku keamanan siber membahas enkripsi keamanan audit untuk mahasiswa
+B080,keamanan siber,Keamanan Siber Praktis Jilid 5,buku keamanan siber membahas audit keamanan malware untuk mahasiswa
+B081,keamanan siber,Keamanan Siber Pengantar Jilid 6,buku keamanan siber membahas enkripsi malware keamanan untuk mahasiswa
+B082,keamanan siber,Keamanan Siber Praktis Jilid 7,buku keamanan siber membahas malware keamanan enkripsi untuk mahasiswa
+B083,keamanan siber,Keamanan Siber Pengantar Jilid 8,buku keamanan siber membahas serangan enkripsi kriptografi untuk mahasiswa
+B084,keamanan siber,Keamanan Siber Dasar Jilid 9,buku keamanan siber membahas keamanan audit enkripsi untuk mahasiswa
+B085,keamanan siber,Keamanan Siber Lanjut Jilid 10,buku keamanan siber membahas malware kriptografi serangan untuk mahasiswa
+B086,keamanan siber,Keamanan Siber Dasar Jilid 11,buku keamanan siber membahas kriptografi enkripsi malware untuk mahasiswa
+B087,keamanan siber,Keamanan Siber Lanjut Jilid 12,buku keamanan siber membahas enkripsi kriptografi serangan untuk mahasiswa
+B088,keamanan siber,Keamanan Siber Praktis Jilid 13,buku keamanan siber membahas malware serangan keamanan untuk mahasiswa
+B089,keamanan siber,Keamanan Siber Terapan Jilid 14,buku keamanan siber membahas enkripsi audit keamanan untuk mahasiswa
+B090,keamanan siber,Keamanan Siber Pengantar Jilid 15,buku keamanan siber membahas keamanan audit kriptografi untuk mahasiswa
+B091,grafika multimedia,Grafika Multimedia Terapan Jilid 1,buku grafika multimedia membahas animasi rendering desain untuk mahasiswa
+B092,grafika multimedia,Grafika Multimedia Terapan Jilid 2,buku grafika multimedia membahas visual rendering desain untuk mahasiswa
+B093,grafika multimedia,Grafika Multimedia Praktis Jilid 3,buku grafika multimedia membahas citra video rendering untuk mahasiswa
+B094,grafika multimedia,Grafika Multimedia Pengantar Jilid 4,buku grafika multimedia membahas visual desain animasi untuk mahasiswa
+B095,grafika multimedia,Grafika Multimedia Pengantar Jilid 5,buku grafika multimedia membahas citra rendering video untuk mahasiswa
+B096,grafika multimedia,Grafika Multimedia Pengantar Jilid 6,buku grafika multimedia membahas visual desain animasi untuk mahasiswa
+B097,grafika multimedia,Grafika Multimedia Lanjut Jilid 7,buku grafika multimedia membahas video visual desain untuk mahasiswa
+B098,grafika multimedia,Grafika Multimedia Praktis Jilid 8,buku grafika multimedia membahas video visual animasi untuk mahasiswa
+B099,grafika multimedia,Grafika Multimedia Pengantar Jilid 9,buku grafika multimedia membahas video citra rendering untuk mahasiswa
+B100,grafika multimedia,Grafika Multimedia Lanjut Jilid 10,buku grafika multimedia membahas visual video rendering untuk mahasiswa
+B101,grafika multimedia,Grafika Multimedia Lanjut Jilid 11,buku grafika multimedia membahas rendering animasi desain untuk mahasiswa
+B102,grafika multimedia,Grafika Multimedia Praktis Jilid 12,buku grafika multimedia membahas visual desain video untuk mahasiswa
+B103,grafika multimedia,Grafika Multimedia Terapan Jilid 13,buku grafika multimedia membahas desain animasi video untuk mahasiswa
+B104,grafika multimedia,Grafika Multimedia Dasar Jilid 14,buku grafika multimedia membahas desain citra visual untuk mahasiswa
+B105,grafika multimedia,Grafika Multimedia Pengantar Jilid 15,buku grafika multimedia membahas rendering citra desain untuk mahasiswa
+B106,matematika komputasi,Matematika Komputasi Lanjut Jilid 1,buku matematika komputasi membahas linear probabilitas statistika untuk mahasiswa
+B107,matematika komputasi,Matematika Komputasi Pengantar Jilid 2,buku matematika komputasi membahas numerik probabilitas statistika untuk mahasiswa
+B108,matematika komputasi,Matematika Komputasi Dasar Jilid 3,buku matematika komputasi membahas statistika aljabar numerik untuk mahasiswa
+B109,matematika komputasi,Matematika Komputasi Dasar Jilid 4,buku matematika komputasi membahas linear probabilitas aljabar untuk mahasiswa
+B110,matematika komputasi,Matematika Komputasi Dasar Jilid 5,buku matematika komputasi membahas kalkulus aljabar probabilitas untuk mahasiswa
+B111,matematika komputasi,Matematika Komputasi Pengantar Jilid 6,buku matematika komputasi membahas statistika kalkulus aljabar untuk mahasiswa
+B112,matematika komputasi,Matematika Komputasi Pengantar Jilid 7,buku matematika komputasi membahas kalkulus statistika probabilitas untuk mahasiswa
+B113,matematika komputasi,Matematika Komputasi Lanjut Jilid 8,buku matematika komputasi membahas linear statistika kalkulus untuk mahasiswa
+B114,matematika komputasi,Matematika Komputasi Lanjut Jilid 9,buku matematika komputasi membahas kalkulus aljabar statistika untuk mahasiswa
+B115,matematika komputasi,Matematika Komputasi Lanjut Jilid 10,buku matematika komputasi membahas statistika linear probabilitas untuk mahasiswa
+B116,matematika komputasi,Matematika Komputasi Dasar Jilid 11,buku matematika komputasi membahas linear numerik statistika untuk mahasiswa
+B117,matematika komputasi,Matematika Komputasi Terapan Jilid 12,buku matematika komputasi membahas numerik linear aljabar untuk mahasiswa
+B118,matematika komputasi,Matematika Komputasi Terapan Jilid 13,buku matematika komputasi membahas numerik kalkulus linear untuk mahasiswa
+B119,matematika komputasi,Matematika Komputasi Praktis Jilid 14,buku matematika komputasi membahas kalkulus numerik aljabar untuk mahasiswa
+B120,matematika komputasi,Matematika Komputasi Praktis Jilid 15,buku matematika komputasi membahas statistika kalkulus aljabar untuk mahasiswa
