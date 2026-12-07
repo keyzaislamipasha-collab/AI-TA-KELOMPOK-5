@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Rekomendasi Buku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Sistem Rekomendasi Buku</h1>
+        <p>Perpustakaan Informatika</p>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Rekomendasi Buku</h2>
+            <p>Masukkan ID mahasiswa untuk mendapatkan rekomendasi buku.</p>
+
+            <div class="form-group">
+                <input type="text" id="idMahasiswa" placeholder="Contoh: M01">
+                <button onclick="cariRekomendasi()">Cari Rekomendasi</button>
+            </div>
+
+            <div id="hasilRekomendasi"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Cari Buku Serupa</h2>
+            <p>Masukkan ID buku untuk menemukan buku yang memiliki kemiripan.</p>
+
+            <div class="form-group">
+                <input type="text" id="idBuku" placeholder="Contoh: B001">
+                <button onclick="cariBukuMirip()">Cari Buku Serupa</button>
+            </div>
+
+            <div id="hasilBukuMirip"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Detail Buku</h2>
+            <p>Masukkan ID buku untuk melihat informasi lengkap.</p>
+
+            <div class="form-group">
+                <input type="text" id="idDetailBuku" placeholder="Contoh: B001">
+                <button onclick="lihatDetailBuku()">Lihat Detail</button>
+            </div>
+
+            <div id="hasilDetailBuku"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Sistem Rekomendasi Buku - Kelompok 5</p>
+    </footer>
+
+    <script>
+        async function cariRekomendasi() {
+            const id = document.getElementById("idMahasiswa").value.trim();
+            const hasil = document.getElementById("hasilRekomendasi");
+
+            if (!id) {
+                hasil.innerHTML = "<p class='error'>ID mahasiswa tidak boleh kosong.</p>";
+                return;
+            }
+
+            hasil.innerHTML = "<p>Memuat rekomendasi...</p>";
+
+            try {
+                const response = await fetch(`/rekomendasi/${encodeURIComponent(id)}`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.pesan);
+                }
+
+                let html = `<h3>Rekomendasi untuk ${data.id_mahasiswa}</h3>`;
+
+                data.rekomendasi.forEach((buku, index) => {
+                    html += `
+                        <div class="book-card">
+                            <h3>${index + 1}. ${buku.judul}</h3>
+                            <p><strong>ID:</strong> ${buku.id_buku}</p>
+                            <p><strong>Topik:</strong> ${buku.topik}</p>
+                            <p><strong>Alasan:</strong> ${buku.alasan}</p>
+                        </div>
+                    `;
+                });
+
+                hasil.innerHTML = html;
+            } catch (error) {
+                hasil.innerHTML = `<p class="error">${error.message}</p>`;
+            }
+        }
+
+        async function cariBukuMirip() {
+            const id = document.getElementById("idBuku").value.trim();
+            const hasil = document.getElementById("hasilBukuMirip");
+
+            if (!id) {
+                hasil.innerHTML = "<p class='error'>ID buku tidak boleh kosong.</p>";
+                return;
+            }
+
+            hasil.innerHTML = "<p>Mencari buku serupa...</p>";
+
+            try {
+                const response = await fetch(`/buku/${encodeURIComponent(id)}/mirip`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.pesan);
+                }
+
+                let html = "<h3>Hasil Buku Serupa</h3>";
+
+                data.buku_mirip.forEach((buku, index) => {
+                    html += `
+                        <div class="book-card">
+                            <h3>${index + 1}. ${buku.judul}</h3>
+                            <p><strong>ID:</strong> ${buku.id_buku}</p>
+                            <p><strong>Topik:</strong> ${buku.topik}</p>
+                        </div>
+                    `;
+                });
+
+                hasil.innerHTML = html;
+            } catch (error) {
+                hasil.innerHTML = `<p class="error">${error.message}</p>`;
+            }
+        }
+
+        async function lihatDetailBuku() {
+            const id = document.getElementById("idDetailBuku").value.trim();
+            const hasil = document.getElementById("hasilDetailBuku");
+
+            if (!id) {
+                hasil.innerHTML = "<p class='error'>ID buku tidak boleh kosong.</p>";
+                return;
+            }
+
+            hasil.innerHTML = "<p>Memuat detail buku...</p>";
+
+            try {
+                const response = await fetch(`/buku/${encodeURIComponent(id)}`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.pesan);
+                }
+
+                const buku = data.buku;
+
+                hasil.innerHTML = `
+                    <div class="book-card">
+                        <h3>${buku.judul}</h3>
+                        <p><strong>ID:</strong> ${buku.id_buku}</p>
+                        <p><strong>Topik:</strong> ${buku.topik}</p>
+                        <p><strong>Deskripsi:</strong> ${buku.deskripsi}</p>
+                    </div>
+                `;
+            } catch (error) {
+                hasil.innerHTML = `<p class="error">${error.message}</p>`;
+            }
+        }
+    </script>
+
+</body>
+</html>
