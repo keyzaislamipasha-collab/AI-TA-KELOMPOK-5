@@ -125,7 +125,7 @@ async function jalankan() {
             hasil.innerHTML = detailHTML(b);
         }
     } catch (e) {
-        const petunjuk = mode === "rekomendasi" ? "Pastikan NIM ada di data peminjaman, contoh 100001." : "Pastikan ID buku benar, contoh B001.";
+        const petunjuk = mode === "rekomendasi" ? "Pastikan IDMahasiswa ada di data peminjaman, contoh 100001." : "Pastikan ID buku benar, contoh B001.";
         hasil.innerHTML = `<div class="galat">${esc(e.message)}<span>${petunjuk}</span></div>`;
     }
 }
