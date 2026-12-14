@@ -11,8 +11,13 @@ FILE_RIWAYAT = ROOT / 'data' / 'riwayat_pinjam.csv'
 def muat_data():
     """Kolom wajib katalog: id_buku, judul, topik, deskripsi.
     Kolom wajib riwayat: id_mhs, urutan, id_buku, topik_favorit."""
-    katalog = pd.read_csv(FILE_KATALOG)
-    riwayat = pd.read_csv(FILE_RIWAYAT).sort_values(['id_mhs', 'urutan'])
+    katalog = pd.read_csv(FILE_KATALOG, encoding='utf-8-sig')
+    # dtype=str agar NIM tidak berubah jadi angka; utf-8-sig membuang BOM di header
+    riwayat = pd.read_csv(FILE_RIWAYAT, encoding='utf-8-sig', dtype={'nim': str, 'id_mhs': str})
+    # Versi dataset terbaru memakai kolom 'nim'; kode lain memakai nama 'id_mhs'
+    if 'id_mhs' not in riwayat.columns and 'nim' in riwayat.columns:
+        riwayat = riwayat.rename(columns={'nim': 'id_mhs'})
+    riwayat = riwayat.sort_values(['id_mhs', 'urutan'])
     return katalog, riwayat
 
 

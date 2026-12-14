@@ -2,7 +2,10 @@
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-from rekomendasi_populer import muat_data
+try:
+    from .rekomendasi_populer import muat_data      # dipakai saat diimpor sebagai package (Flask)
+except ImportError:
+    from rekomendasi_populer import muat_data       # dipakai saat dijalankan langsung sebagai script
 
 
 class ModelTFIDF:
@@ -46,8 +49,8 @@ class ModelTFIDF:
 if __name__ == '__main__':
     katalog, riwayat = muat_data()
     model = ModelTFIDF(katalog)
-    histori = list(riwayat[riwayat.id_mhs == 'M01'].id_buku)
+    histori = list(riwayat[riwayat.id_mhs == riwayat.id_mhs.iloc[0]].id_buku)
     topik = dict(zip(katalog.id_buku, katalog.topik))
-    print('Riwayat M01:', histori)
+    print('Riwayat contoh:', histori)
     for b in model.rekomendasi(histori):
         print(' ', b, '|', model.judul[b], '|', topik[b], '|', model.alasan(histori, b))

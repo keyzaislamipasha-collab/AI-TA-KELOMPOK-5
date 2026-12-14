@@ -2,9 +2,14 @@
 Jalankan dari folder utama repo:  python model_engineer/evaluasi.py"""
 import numpy as np
 import pandas as pd
-from rekomendasi_populer import muat_data, hitung_popularitas, rekomendasi_populer, ROOT
-from rekomendasi_tfidf import ModelTFIDF
-from keberagaman import RekomenderBeragam
+try:
+    from .rekomendasi_populer import muat_data, hitung_popularitas, rekomendasi_populer, ROOT
+    from .rekomendasi_tfidf import ModelTFIDF
+    from .keberagaman import RekomenderBeragam
+except ImportError:
+    from rekomendasi_populer import muat_data, hitung_popularitas, rekomendasi_populer, ROOT
+    from rekomendasi_tfidf import ModelTFIDF
+    from keberagaman import RekomenderBeragam
 
 K = 5
 

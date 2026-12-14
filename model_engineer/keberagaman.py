@@ -1,6 +1,10 @@
 """Kartu 4: re-ranking keberagaman (kuota topik) dan cold start."""
-from rekomendasi_populer import muat_data, hitung_popularitas
-from rekomendasi_tfidf import ModelTFIDF
+try:
+    from .rekomendasi_populer import muat_data, hitung_popularitas
+    from .rekomendasi_tfidf import ModelTFIDF
+except ImportError:
+    from rekomendasi_populer import muat_data, hitung_popularitas
+    from rekomendasi_tfidf import ModelTFIDF
 import numpy as np
 
 
@@ -86,7 +90,7 @@ class RekomenderBeragam:
 if __name__ == '__main__':
     katalog, riwayat = muat_data()
     rec = RekomenderBeragam(katalog, riwayat)
-    histori = list(riwayat[riwayat.id_mhs == 'M01'].id_buku)
+    histori = list(riwayat[riwayat.id_mhs == riwayat.id_mhs.iloc[0]].id_buku)
     for b in rec.rekomendasi(histori):
         print(' ', b, '|', rec.model.judul[b], '|', rec.topik_buku[b])
     print('Cold start :', [(b, rec.topik_buku[b]) for b in rec.rekomendasi([])])
