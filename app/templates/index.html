@@ -4,167 +4,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistem Rekomendasi Buku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Fraunces:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-    <header>
-        <h1>Sistem Rekomendasi Buku</h1>
-        <p>Perpustakaan Informatika</p>
-    </header>
+<header class="hero">
+    <div class="wrap">
+        <div>
+            <h1>Buku apa yang perlu kamu baca berikutnya?</h1>
+            <p>Rekomendasi dari riwayat peminjamanmu di perpustakaan Informatika, lengkap dengan alasannya.</p>
+        </div>
+        <div class="rak" id="rak" aria-hidden="true"></div>
+    </div>
+</header>
 
-    <main>
-        <section class="panel">
-            <h2>Rekomendasi Buku</h2>
-            <p>Masukkan ID mahasiswa untuk mendapatkan rekomendasi buku.</p>
+<main class="wrap">
+    <section class="panel">
+        <div class="tabs" role="tablist">
+            <button class="tab" role="tab" id="tab-rekomendasi" aria-selected="true" data-tab="rekomendasi">Rekomendasi untukmu</button>
+            <button class="tab" role="tab" id="tab-mirip" aria-selected="false" data-tab="mirip">Buku serupa</button>
+            <button class="tab" role="tab" id="tab-detail" aria-selected="false" data-tab="detail">Detail buku</button>
+        </div>
 
-            <div class="form-group">
-                <input type="text" id="idMahasiswa" placeholder="Contoh: 100003">
-                <button onclick="cariRekomendasi()">Cari Rekomendasi</button>
-            </div>
+        <div class="tab-body">
+            <p id="petunjuk"></p>
+            <form class="cari" id="form" autocomplete="off">
+                <input type="text" id="input" aria-label="ID" required>
+                <button class="btn" type="submit" id="tombol"></button>
+            </form>
+            <div class="contoh" id="contoh"></div>
+            <div class="hasil" id="hasil" aria-live="polite"></div>
+        </div>
+    </section>
+</main>
 
-            <div id="hasilRekomendasi"></div>
-        </section>
+<footer>Sistem Rekomendasi Buku &middot; Kelompok 5</footer>
 
-        <section class="panel">
-            <h2>Cari Buku Serupa</h2>
-            <p>Masukkan ID buku untuk menemukan buku yang memiliki kemiripan.</p>
+<dialog id="dialog">
+    <button class="tutup" id="tutup" aria-label="Tutup">&times;</button>
+    <div id="isiDialog"></div>
+</dialog>
 
-            <div class="form-group">
-                <input type="text" id="idBuku" placeholder="Contoh: B001">
-                <button onclick="cariBukuMirip()">Cari Buku Serupa</button>
-            </div>
+<script>
+const WARNA = {
+    "basis data": "#1d6fa5", "grafika multimedia": "#b4306b", "jaringan komputer": "#0f7a6b",
+    "keamanan siber": "#8a2b2b", "kecerdasan buatan": "#5b3fb5", "matematika komputasi": "#a86a0a",
+    "pemrograman web": "#2343d8", "rekayasa perangkat lunak": "#3f6b1f"
+};
+const warna = t => WARNA[t] || "#334155";
 
-            <div id="hasilBukuMirip"></div>
-        </section>
+const MODE = {
+    rekomendasi: { petunjuk: "Masukkan NIM untuk melihat buku yang cocok dengan riwayat peminjamanmu.", label: "Cari rekomendasi", contoh: ["100001", "100002", "100003"], ph: "Contoh: 100001" },
+    mirip:       { petunjuk: "Masukkan ID buku untuk menemukan buku dengan isi yang mirip.", label: "Cari buku serupa", contoh: ["B001", "B031", "B075"], ph: "Contoh: B001" },
+    detail:      { petunjuk: "Masukkan ID buku untuk melihat judul, topik, dan deskripsinya.", label: "Lihat detail", contoh: ["B001", "B031", "B075"], ph: "Contoh: B001" }
+};
+let mode = "rekomendasi";
+const cache = {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-        <section class="panel">
-            <h2>Detail Buku</h2>
-            <p>Masukkan ID buku untuk melihat informasi lengkap.</p>
+// Rak buku dekoratif: satu punggung buku per topik
+$("rak").innerHTML = Object.values(WARNA).map((w, i) =>
+    `<span style="background:${w};height:${70 + ((i * 37) % 55)}%"></span>`).join("");
 
-            <div class="form-group">
-                <input type="text" id="idDetailBuku" placeholder="Contoh: B001">
-                <button onclick="lihatDetailBuku()">Lihat Detail</button>
-            </div>
+function sampul(b) {
+    return `<div class="sampul" style="background:${warna(b.topik)}"><i>${esc(b.topik)}</i><b>${esc(b.judul)}</b><i>${esc(b.id_buku)}</i></div>`;
+}
 
-            <div id="hasilDetailBuku"></div>
-        </section>
-    </main>
+function kartu(b) {
+    cache[b.id_buku] = b;
+    return `<button class="buku" data-id="${esc(b.id_buku)}">${sampul(b)}
+        ${b.alasan ? `<span class="alasan">${esc(b.alasan)}</span>` : `<span class="chip">${esc(b.topik)}</span>`}</button>`;
+}
 
-    <footer>
-        <p>Sistem Rekomendasi Buku - Kelompok 5</p>
-    </footer>
+function rangka() {
+    return `<div class="grid rangka">${'<div><div class="sampul"></div><div class="garis" style="margin-top:12px;width:80%"></div></div>'.repeat(5)}</div>`;
+}
 
-    <script>
-        async function cariRekomendasi() {
-            const id = document.getElementById("idMahasiswa").value.trim();
-            const hasil = document.getElementById("hasilRekomendasi");
+function setMode(m, nilai) {
+    mode = m;
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.tab === m));
+    const c = MODE[m];
+    $("petunjuk").textContent = c.petunjuk;
+    $("tombol").textContent = c.label;
+    $("input").placeholder = c.ph;
+    $("input").value = nilai || "";
+    $("contoh").innerHTML = "<span>Coba:</span>" + c.contoh.map(x => `<button type="button" data-contoh="${x}">${x}</button>`).join("");
+    $("hasil").innerHTML = `<div class="kosong">Hasil akan tampil di sini.</div>`;
+    if (nilai) jalankan();
+}
 
-            if (!id) {
-                hasil.innerHTML = "<p class='error'>ID mahasiswa tidak boleh kosong.</p>";
-                return;
-            }
+async function ambil(url) {
+    const r = await fetch(url);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.pesan || "Terjadi kesalahan di server.");
+    return d;
+}
 
-            hasil.innerHTML = "<p>Memuat rekomendasi...</p>";
-
-            try {
-                const response = await fetch(`/rekomendasi/${encodeURIComponent(id)}`);
-                const data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(data.pesan);
-                }
-
-                let html = `<h3>Rekomendasi untuk ${data.id_mahasiswa}</h3>`;
-
-                data.rekomendasi.forEach((buku, index) => {
-                    html += `
-                        <div class="book-card">
-                            <h3>${index + 1}. ${buku.judul}</h3>
-                            <p><strong>ID:</strong> ${buku.id_buku}</p>
-                            <p><strong>Topik:</strong> ${buku.topik}</p>
-                            <p><strong>Alasan:</strong> ${buku.alasan}</p>
-                        </div>
-                    `;
-                });
-
-                hasil.innerHTML = html;
-            } catch (error) {
-                hasil.innerHTML = `<p class="error">${error.message}</p>`;
-            }
+async function jalankan() {
+    const id = $("input").value.trim();
+    const hasil = $("hasil");
+    if (!id) return;
+    hasil.innerHTML = rangka();
+    const idEnc = encodeURIComponent(id);
+    try {
+        if (mode === "rekomendasi") {
+            const d = await ambil(`/rekomendasi/${idEnc}`);
+            hasil.innerHTML = `<h2 class="hasil-judul">Untuk ${esc(d.id_mahasiswa)}<small>${d.jumlah} buku</small></h2>
+                <div class="grid">${d.rekomendasi.map(kartu).join("")}</div>`;
+        } else if (mode === "mirip") {
+            const d = await ambil(`/buku/${idEnc}/mirip`);
+            hasil.innerHTML = `<h2 class="hasil-judul">Mirip dengan ${esc(d.id_buku)}<small>${d.jumlah} buku</small></h2>
+                <div class="grid">${d.buku_mirip.map(kartu).join("")}</div>`;
+        } else {
+            const b = (await ambil(`/buku/${idEnc}`)).buku;
+            cache[b.id_buku] = b;
+            hasil.innerHTML = detailHTML(b);
         }
+    } catch (e) {
+        const petunjuk = mode === "rekomendasi" ? "Pastikan NIM ada di data peminjaman, contoh 100001." : "Pastikan ID buku benar, contoh B001.";
+        hasil.innerHTML = `<div class="galat">${esc(e.message)}<span>${petunjuk}</span></div>`;
+    }
+}
 
-        async function cariBukuMirip() {
-            const id = document.getElementById("idBuku").value.trim();
-            const hasil = document.getElementById("hasilBukuMirip");
+function detailHTML(b) {
+    return `<div class="detail">${sampul(b)}<div>
+        <h3>${esc(b.judul)}</h3>
+        <div class="meta">${esc(b.id_buku)} &middot; ${esc(b.topik)}</div>
+        <p class="desk">${esc(b.deskripsi)}</p>
+        <div class="aksi"><button class="btn" data-mirip="${esc(b.id_buku)}">Lihat buku serupa</button></div>
+    </div></div>`;
+}
 
-            if (!id) {
-                hasil.innerHTML = "<p class='error'>ID buku tidak boleh kosong.</p>";
-                return;
-            }
+// Event
+$("form").addEventListener("submit", e => { e.preventDefault(); jalankan(); });
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setMode(t.dataset.tab)));
+document.addEventListener("click", e => {
+    const contoh = e.target.closest("[data-contoh]");
+    if (contoh) { $("input").value = contoh.dataset.contoh; jalankan(); return; }
+    const mirip = e.target.closest("[data-mirip]");
+    if (mirip) { $("dialog").close(); setMode("mirip", mirip.dataset.mirip); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    const buku = e.target.closest(".buku");
+    if (buku && cache[buku.dataset.id]) { $("isiDialog").innerHTML = detailHTML(cache[buku.dataset.id]); $("dialog").showModal(); }
+});
+$("tutup").addEventListener("click", () => $("dialog").close());
+$("dialog").addEventListener("click", e => { if (e.target === $("dialog")) $("dialog").close(); });
 
-            hasil.innerHTML = "<p>Mencari buku serupa...</p>";
-
-            try {
-                const response = await fetch(`/buku/${encodeURIComponent(id)}/mirip`);
-                const data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(data.pesan);
-                }
-
-                let html = "<h3>Hasil Buku Serupa</h3>";
-
-                data.buku_mirip.forEach((buku, index) => {
-                    html += `
-                        <div class="book-card">
-                            <h3>${index + 1}. ${buku.judul}</h3>
-                            <p><strong>ID:</strong> ${buku.id_buku}</p>
-                            <p><strong>Topik:</strong> ${buku.topik}</p>
-                        </div>
-                    `;
-                });
-
-                hasil.innerHTML = html;
-            } catch (error) {
-                hasil.innerHTML = `<p class="error">${error.message}</p>`;
-            }
-        }
-
-        async function lihatDetailBuku() {
-            const id = document.getElementById("idDetailBuku").value.trim();
-            const hasil = document.getElementById("hasilDetailBuku");
-
-            if (!id) {
-                hasil.innerHTML = "<p class='error'>ID buku tidak boleh kosong.</p>";
-                return;
-            }
-
-            hasil.innerHTML = "<p>Memuat detail buku...</p>";
-
-            try {
-                const response = await fetch(`/buku/${encodeURIComponent(id)}`);
-                const data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(data.pesan);
-                }
-
-                const buku = data.buku;
-
-                hasil.innerHTML = `
-                    <div class="book-card">
-                        <h3>${buku.judul}</h3>
-                        <p><strong>ID:</strong> ${buku.id_buku}</p>
-                        <p><strong>Topik:</strong> ${buku.topik}</p>
-                        <p><strong>Deskripsi:</strong> ${buku.deskripsi}</p>
-                    </div>
-                `;
-            } catch (error) {
-                hasil.innerHTML = `<p class="error">${error.message}</p>`;
-            }
-        }
-    </script>
-
+setMode("rekomendasi");
+</script>
 </body>
 </html>
