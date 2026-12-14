@@ -12,24 +12,7 @@ def muat_data():
     """Kolom wajib katalog: id_buku, judul, topik, deskripsi.
     Kolom wajib riwayat: id_mhs, urutan, id_buku, topik_favorit."""
     katalog = pd.read_csv(FILE_KATALOG)
-    riwayat = pd.read_csv(FILE_RIWAYAT)
-
-    # Dataset lama menggunakan nama kolom "nim"; gunakan satu nama kanonik
-    # agar seluruh modul model bisa memakai "id_mhs".
-    if 'id_mhs' not in riwayat.columns and 'nim' in riwayat.columns:
-        riwayat = riwayat.rename(columns={'nim': 'id_mhs'})
-
-    kolom_katalog = {'id_buku', 'judul', 'topik', 'deskripsi'}
-    kolom_riwayat = {'id_mhs', 'urutan', 'id_buku', 'topik_favorit'}
-    if not kolom_katalog.issubset(katalog.columns):
-        raise KeyError(f"Kolom katalog wajib: {sorted(kolom_katalog)}")
-    if not kolom_riwayat.issubset(riwayat.columns):
-        raise KeyError(f"Kolom riwayat wajib: {sorted(kolom_riwayat)}")
-
-    katalog['id_buku'] = katalog['id_buku'].astype(str)
-    riwayat['id_mhs'] = riwayat['id_mhs'].astype(str)
-    riwayat['id_buku'] = riwayat['id_buku'].astype(str)
-    riwayat = riwayat.sort_values(['id_mhs', 'urutan'])
+    riwayat = pd.read_csv(FILE_RIWAYAT).sort_values(['id_mhs', 'urutan'])
     return katalog, riwayat
 
 
