@@ -27,23 +27,52 @@ def evaluasi(katalog, riwayat, fungsi_rek, k=K):
             'Topik berbeda/5': np.mean(beda), 'Coverage': len(semua) / len(katalog)}
 
 
+
 if __name__ == '__main__':
     katalog, riwayat = muat_data()
     uji = riwayat.groupby('id_mhs').tail(1)
-    latih = riwayat.drop(uji.index)                         # popularitas hanya dari data latih
+    latih = riwayat.drop(uji.index)
     pop = hitung_popularitas(latih)
+
+    # Model TF-IDF standar
     tfidf = ModelTFIDF(katalog)
+
+    # Model TF-IDF Bigram
+    tfidf_bigram = ModelTFIDF(katalog, ngram=(1, 2))
+
+    # Model keberagaman
     beragam = RekomenderBeragam(katalog, latih, maks_per_topik=3)
 
     hasil = {
-        'Populer': evaluasi(katalog, riwayat, lambda h: rekomendasi_populer(h, pop)),
-        'TF-IDF': evaluasi(katalog, riwayat, lambda h: tfidf.rekomendasi(h) or rekomendasi_populer(h, pop)),
-        'TF-IDF + re-ranking': evaluasi(katalog, riwayat, beragam.rekomendasi),
+        'Populer': evaluasi(
+            katalog, riwayat,
+            lambda h: rekomendasi_populer(h, pop)
+        ),
+
+        'TF-IDF': evaluasi(
+            katalog, riwayat,
+            lambda h: tfidf.rekomendasi(h) or rekomendasi_populer(h, pop)
+        ),
+
+        'TF-IDF Bigram': evaluasi(
+            katalog, riwayat,
+            lambda h: tfidf_bigram.rekomendasi(h) or rekomendasi_populer(h, pop)
+        ),
+
+        'TF-IDF + re-ranking': evaluasi(
+            katalog, riwayat,
+            beragam.rekomendasi
+        ),
     }
+
     df = pd.DataFrame(hasil).T
     df['Coverage'] = (df['Coverage'] * 100).round(1).astype(str) + '%'
     teks = df.round(3).to_markdown()
     print(teks)
+
     (ROOT / 'docs').mkdir(exist_ok=True)
-    (ROOT / 'docs' / 'hasil_model.md').write_text('# Hasil Model (leave-one-out)\n\n' + teks + '\n', encoding='utf-8')
+    (ROOT / 'docs' / 'hasil_model.md').write_text(
+        '# Hasil Model (leave-one-out)\n\n' + teks + '\n',
+        encoding='utf-8'
+    )
     print('\nTersimpan di docs/hasil_model.md')
