@@ -20,7 +20,7 @@ def evaluasi(katalog, riwayat, fungsi_rek, k=K):
         rek = fungsi_rek(histori)[:k]
         tp = [topik[b] for b in rek]
         hit.append(target in rek)
-        prec.append(np.mean([t in favorit for t in tp]))
+        prec.append(sum(t in favorit for t in tp) / k)
         beda.append(len(set(tp)))
         semua.update(rek)
     return {'HitRate@5': np.mean(hit), 'Precision@5': np.mean(prec),

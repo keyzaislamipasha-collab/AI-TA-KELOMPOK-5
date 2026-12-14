@@ -27,34 +27,52 @@ class RekomenderBeragam:
         return hasil + [b for b in urut if b not in hasil][:k - len(hasil)]
 
     # ---- re-ranking: slot dibagi proporsional ke topik di riwayat (metode D'Hondt) ----
+    
     def _pilih_kuota(self, urut, histori, k):
         share = {}
+
         for b in histori:
             t = self.topik_buku[b]
             share[t] = share.get(t, 0) + 1
+
         antrian = {}
-        for i in urut:                                   # urut: indeks buku dari skor tertinggi
+
+        for i in urut:
             antrian.setdefault(self.topik[i], []).append(i)
+
         jatah, hasil = {}, []
+
         for _ in range(k):
-            cand = [t for t in share if jatah.get(t, 0) < self.maks
-                    and len(antrian.get(t, [])) > jatah.get(t, 0)]
+            cand = [
+                t for t in share
+                if jatah.get(t, 0) < self.maks
+                and len(antrian.get(t, [])) > jatah.get(t, 0)
+            ]
+
             if not cand:
                 break
-            t = max(cand, key=lambda t: share[t] / (jatah.get(t, 0) + 1))
+
+            t = max(
+                cand,
+                key=lambda t: share[t] / (jatah.get(t, 0) + 1)
+            )
+
             hasil.append(antrian[t][jatah.get(t, 0)])
             jatah[t] = jatah.get(t, 0) + 1
-        for i in urut:                                   # sisa slot: skor tertinggi, tetap hormati batas topik
-            if len(hasil) == k:
-                break
-            if i not in hasil and sum(self.topik[h] == self.topik[i] for h in hasil) < self.maks:
-                hasil.append(i)
+
+        # Mengisi sisa slot dengan skor tertinggi
         for i in urut:
             if len(hasil) == k:
                 break
-            if i not in hasil:
+
+            if (
+                i not in hasil
+                and sum(self.topik[h] == self.topik[i] for h in hasil) < self.maks
+            ):
                 hasil.append(i)
+
         return hasil
+
 
     def rekomendasi(self, histori, k=5):
         histori = [b for b in histori if b in self.idx]
